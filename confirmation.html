@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmation page</title>
+</head>
+
+<body>
+<h2>Confirmation of Order</h2>
+ <p id="greeting"></p>
+<script>
+    // Get name from URL query string
+    const urlParams = new URLSearchParams(window.location.search);
+    const name = urlParams.get("nameInput");
+    const flavor = urlParams.get("flavor") || "No flavor selected.";
+    const container = urlParams.get("container");
+    const topping = urlParams.getAll("topping");
+    const special = urlParams.get("instructions") || "No special instructions.";
+
+    // Show the name on the page
+    if (name) {
+      document.getElementById("greeting").textContent = `Hello, ${name}, thank your for your order! 
+        Your order is one ${container} of ${flavor} with ${topping}. 
+        Special instructions: ${special}`;
+    } 
+    else {
+      document.getElementById("greeting").textContent = "Name not found.";
+    }
+</script>
+
+</body>
+</html>

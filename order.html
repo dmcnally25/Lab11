@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ICE CREAM ORDER FORM</title>
+   
+</head>
+
+<body>
+<form action="confirmation.html" method="GET" target="_blank">
+    <!--input for customer data -->
+    <h2>CUSTOMER DATA</h2>
+    <label for="nameInput">Your Full Name:</label>
+        <input type="text" id="nameInput" name="nameInput" placeholder="Type your name here" pattern="^(\S+\s)+\S+$" title="Enter your first and last name" required  oninput="previewName()"/>
+        <p>Hello, <span id="previewName">friend</span>!</p>
+        <br><hr>
+    
+    <!--Form input for flavor -->
+    <h2>ICE CREAM FLAVOR MENU</h2>
+        <label for="flavor">Choose Your Flavor</label>
+
+        <select id="flavor" name="flavor">
+            <option value="">(select one)</option>
+            <option value="Vanilla">Vanilla</option>
+            <option value="Chocolate">Chocolate</option>
+            <option value="Strawberry" selected>Strawberry</option>
+        </select>
+        <hr>
+
+    <!--Form input for container-->
+    <h2>CONTAINER TYPE? </h2>
+        <!-- Add radio inputs here -->
+        <label for="cup">cup?</label>
+            <input type="radio" id="cup" name="container" value="cup"/>
+        <label for="cone">cone?</label>
+            <input type="radio" id="cone" name="container" value="cone"/>
+        <hr>
+
+    <!--Form input for toppings -->
+    <h2>SELECT YOUR TOPPINGS:</h2>
+        <label for="sprinkles">Sprinkles</label> 
+            <input type="checkbox" id="sprinkles" name="topping" value="sprinkles" /><br>
+        <label for="chocchips">Chocochips</label> 
+            <input type="checkbox" id="chocchips" name="topping" value="chocchips" /><br>
+        <label for="caramel">Caramel</label> 
+            <input type="checkbox" id="caramel" name="topping" value="caramel" /><br>    
+        <hr>    
+
+     <!--Form input for SPECIAL INSTRUCTIONS-->
+        <label for="instructions"><h2>Special Instructions</h2></label>
+            <textarea id="instructions" name="instructions" value="instructions" rows="3" cols="30" placeholder="Enter any special insstructions for us..."></textarea>
+        <br><hr>
+
+<script> //real time writes customer name into Hello Message.
+    function previewName() {  // TODO: Update #previewName as the user types
+        const name = document.getElementById("nameInput").value.trim();
+        document.getElementById("previewName").textContent = name || "friend";
+    }
+    
+    document.querySelector("form").addEventListener("submit", function (event) {
+    //event.preventDefault(); // Stop the form from reloading the page
+
+    // Read values
+    const name = document.getElementById("nameInput").value;
+    const flavor = document.getElementById("Flavor Choice").value;
+    const container = document.querySelector('input[name="container"]:checked')?.value;
+    const toppings = Array.from(document.querySelectorAll('input[name="topping"]:checked')).map(cb => cb.value);
+
+    // Log to console
+    console.log({
+      name,
+      flavor,
+      container,
+      toppings
+    });
+  });
+
+</script>
+
+    <button type="submit">Go to Confirmation Page</button>
+
+</form>
+</body>
+</html>
